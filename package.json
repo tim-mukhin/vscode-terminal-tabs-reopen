@@ -1,0 +1,59 @@
+{
+  "name": "terminal-sessions",
+  "displayName": "Terminal Sessions",
+  "description": "Remembers every terminal tab (cwd + what ran in it) per workspace and reopens them after a restart, like a browser reopening tabs. Claude agents resume the exact session.",
+  "version": "0.1.0",
+  "publisher": "eviltim",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminalSessions.restoreAll",
+        "title": "Reopen Saved Terminal Tabs",
+        "category": "Terminal Sessions"
+      },
+      {
+        "command": "terminalSessions.openJson",
+        "title": "Open Sessions File",
+        "category": "Terminal Sessions"
+      },
+      {
+        "command": "terminalSessions.forget",
+        "title": "Forget Saved Sessions",
+        "category": "Terminal Sessions"
+      }
+    ],
+    "configuration": {
+      "title": "Terminal Sessions",
+      "properties": {
+        "terminalSessions.restoreOnStartup": {
+          "type": "string",
+          "enum": [
+            "prompt",
+            "auto",
+            "off"
+          ],
+          "enumDescriptions": [
+            "Ask before reopening saved terminal tabs",
+            "Reopen saved terminal tabs automatically",
+            "Never reopen automatically"
+          ],
+          "default": "prompt",
+          "description": "What to do with saved terminal tabs when a workspace opens."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.93.0"
+  }
+}

@@ -1,0 +1,6 @@
+.vscode/**
+.gitignore
+.vscodeignore
+jsconfig.json
+node_modules/**
+**/*.map
